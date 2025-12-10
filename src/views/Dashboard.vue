@@ -8,7 +8,7 @@
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $t('dashboard.totalStorage') }}</h3>
           <div class="p-2 bg-brand-50 dark:bg-brand-900/30 rounded-lg">
-            <svg class="w-6 h-6 text-brand-600 dark:text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
+            <CircleStackIcon class="w-6 h-6 text-brand-600 dark:text-brand-400" />
           </div>
         </div>
         <div class="flex items-baseline space-x-2">
@@ -28,14 +28,14 @@
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $t('dashboard.uploadTraffic') }}</h3>
           <div class="p-2 bg-emerald-50 dark:bg-emerald-900/30 rounded-lg">
-            <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
+            <ArrowUpTrayIcon class="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
           </div>
         </div>
         <div class="flex items-baseline space-x-2">
           <span class="text-2xl font-bold text-gray-900 dark:text-white">{{ dashboardData.traffic.upload }}</span>
         </div>
         <p class="mt-2 text-xs text-emerald-600 dark:text-emerald-400 flex items-center">
-            <svg class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+            <ArrowTrendingUpIcon class="w-3 h-3 mr-1" />
             +12.5% {{ $t('dashboard.fromLastMonth') }}
         </p>
       </div>
@@ -45,14 +45,14 @@
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $t('dashboard.downloadTraffic') }}</h3>
           <div class="p-2 bg-purple-50 dark:bg-purple-900/30 rounded-lg">
-            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <ArrowDownTrayIcon class="w-6 h-6 text-purple-600 dark:text-purple-400" />
           </div>
         </div>
         <div class="flex items-baseline space-x-2">
           <span class="text-2xl font-bold text-gray-900 dark:text-white">{{ dashboardData.traffic.download }}</span>
         </div>
         <p class="mt-2 text-xs text-purple-600 dark:text-purple-400 flex items-center">
-            <svg class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+            <ArrowTrendingUpIcon class="w-3 h-3 mr-1" />
             +8.2% {{ $t('dashboard.fromLastMonth') }}
         </p>
       </div>
@@ -62,7 +62,7 @@
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $t('dashboard.totalRequests') }}</h3>
           <div class="p-2 bg-orange-50 dark:bg-orange-900/30 rounded-lg">
-            <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            <BoltIcon class="w-6 h-6 text-orange-600 dark:text-orange-400" />
           </div>
         </div>
         <div class="flex items-baseline space-x-2">
@@ -139,9 +139,9 @@
             <div class="flex-1 overflow-y-auto pr-2 space-y-4 max-h-[300px] scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-600">
                 <div v-for="note in dashboardData.notifications" :key="note.id" class="flex items-start space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/50">
                     <div class="flex-shrink-0 mt-0.5">
-                        <svg v-if="note.type === 'warning'" class="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                        <svg v-else-if="note.type === 'error'" class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <svg v-else class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <ExclamationTriangleIcon v-if="note.type === 'warning'" class="w-5 h-5 text-yellow-500" />
+                        <XCircleIcon v-else-if="note.type === 'error'" class="w-5 h-5 text-red-500" />
+                        <InformationCircleIcon v-else class="w-5 h-5 text-blue-500" />
                     </div>
                     <div>
                         <p class="text-sm text-gray-800 dark:text-gray-200">{{ note.message }}</p>
@@ -160,6 +160,16 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { dashboardMock } from '@/mocks/data';
+import {
+  CircleStackIcon,
+  ArrowUpTrayIcon,
+  ArrowDownTrayIcon,
+  BoltIcon,
+  ArrowTrendingUpIcon,
+  ExclamationTriangleIcon,
+  XCircleIcon,
+  InformationCircleIcon
+} from '@heroicons/vue/24/outline';
 
 const dashboardData = dashboardMock;
 

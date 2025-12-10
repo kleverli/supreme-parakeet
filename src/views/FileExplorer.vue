@@ -7,21 +7,21 @@
           <li>
             <div class="flex items-center">
               <router-link to="/buckets" class="text-gray-400 hover:text-gray-200 dark:hover:text-gray-100">
-                <svg class="flex-shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                <HomeIcon class="flex-shrink-0 h-5 w-5" />
                 <span class="sr-only">{{ $t('files.home') }}</span>
               </router-link>
             </div>
           </li>
           <li>
             <div class="flex items-center">
-              <svg class="flex-shrink-0 h-5 w-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.555 17.776l8-16 .894.448-8 16-.894-.448z" /></svg>
+              <ChevronRightIcon class="flex-shrink-0 h-5 w-5 text-gray-500" />
               <a href="#" class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 dark:hover:text-gray-100">{{ bucketId || $t('common.files') }}</a>
             </div>
           </li>
            <!-- Mock Subfolder Breadcrumb -->
           <li v-if="currentPath !== '/'">
              <div class="flex items-center">
-              <svg class="flex-shrink-0 h-5 w-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.555 17.776l8-16 .894.448-8 16-.894-.448z" /></svg>
+              <ChevronRightIcon class="flex-shrink-0 h-5 w-5 text-gray-500" />
               <span class="ml-2 text-sm font-medium text-gray-900 dark:text-white" aria-current="page">{{ currentPathName }}</span>
             </div>
           </li>
@@ -36,24 +36,24 @@
                 class="p-1.5 rounded-md transition-colors"
                 :class="viewMode === 'list' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'"
             >
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                <ListBulletIcon class="w-5 h-5" />
             </button>
              <button
                 @click="viewMode = 'grid'"
                 class="p-1.5 rounded-md transition-colors"
                 :class="viewMode === 'grid' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'"
             >
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                <Squares2x2Icon class="w-5 h-5" />
             </button>
         </div>
 
         <button class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-             <svg class="mr-2 h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+             <CloudArrowDownIcon class="mr-2 h-5 w-5 text-gray-500" />
              {{ $t('common.download') }}
         </button>
 
-        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-brand-600 hover:bg-brand-700 transition-colors">
-           <svg class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m-4-4v12" /></svg>
+        <button @click="uploadFile" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-brand-600 hover:bg-brand-700 transition-colors">
+           <CloudArrowUpIcon class="mr-2 h-5 w-5" />
            {{ $t('common.upload') }}
         </button>
       </div>
@@ -81,15 +81,20 @@
                 >
                     <div class="col-span-6 flex items-center">
                         <span class="mr-3">
-                            <svg v-if="file.type === 'folder'" class="w-6 h-6 text-brand-600 dark:text-brand-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" /></svg>
-                            <svg v-else-if="file.type === 'image'" class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                            <svg v-else class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                            <FolderIcon v-if="file.type === 'folder'" class="w-6 h-6 text-brand-600 dark:text-brand-400" />
+                            <PhotoIcon v-else-if="file.type === 'image'" class="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                            <DocumentIcon v-else class="w-6 h-6 text-gray-400" />
                         </span>
                         <span class="text-sm font-medium text-gray-700 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white">{{ file.name }}</span>
                     </div>
                     <div class="col-span-2 text-sm text-gray-500 capitalize">{{ file.type }}</div>
                     <div class="col-span-2 text-sm text-gray-500">{{ file.size }}</div>
                     <div class="col-span-2 text-sm text-gray-500 text-right">{{ file.lastModified }}</div>
+                    <div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                         <button @click.stop="deleteFile(file.id)" class="p-1 hover:text-red-500 text-gray-400">
+                             <TrashIcon class="w-5 h-5" />
+                         </button>
+                    </div>
                 </div>
             </div>
 
@@ -98,13 +103,16 @@
                  <div
                     v-for="file in files"
                     :key="file.id"
-                    class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 hover:border-brand-500 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer group transition-all hover:bg-gray-50 dark:hover:bg-gray-800"
+                    class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 hover:border-brand-500 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer group transition-all hover:bg-gray-50 dark:hover:bg-gray-800 relative"
                     @click="handleFileClick(file)"
                 >
+                    <button @click.stop="deleteFile(file.id)" class="absolute top-2 right-2 p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <TrashIcon class="w-4 h-4" />
+                    </button>
                     <div class="w-16 h-16 mb-3 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 group-hover:bg-gray-200 dark:group-hover:bg-gray-700 transition-colors">
-                         <svg v-if="file.type === 'folder'" class="w-8 h-8 text-brand-600 dark:text-brand-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" /></svg>
-                        <svg v-else-if="file.type === 'image'" class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                        <svg v-else class="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        <FolderIcon v-if="file.type === 'folder'" class="w-8 h-8 text-brand-600 dark:text-brand-400" />
+                        <PhotoIcon v-else-if="file.type === 'image'" class="w-8 h-8 text-purple-600 dark:text-purple-400" />
+                        <DocumentIcon v-else class="w-8 h-8 text-gray-400" />
                     </div>
                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300 text-center truncate w-full px-2">{{ file.name }}</span>
                     <span class="text-xs text-gray-500 dark:text-gray-600 mt-1">{{ file.size }}</span>
@@ -125,6 +133,18 @@
 import { ref, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { filesMock, type FileItem } from '@/mocks/data';
+import {
+  HomeIcon,
+  ChevronRightIcon,
+  ListBulletIcon,
+  Squares2X2Icon,
+  CloudArrowDownIcon,
+  CloudArrowUpIcon,
+  FolderIcon,
+  PhotoIcon,
+  DocumentIcon,
+  TrashIcon
+} from '@heroicons/vue/24/outline';
 
 const route = useRoute();
 const bucketId = computed(() => route.params.bucketId);
@@ -154,10 +174,28 @@ const handleFileClick = (file: FileItem) => {
         currentPath.value = file.path;
         currentPathName.value = file.name;
         // In real app, fetch files for this path
-        console.log(`Navigating to ${file.path}`);
     } else {
-        console.log(`Previewing ${file.name}`);
-        // Trigger preview modal
+        alert(`Previewing file: ${file.name}`);
     }
 };
+
+const uploadFile = () => {
+    // Mock upload
+    const mockFile: FileItem = {
+        id: Math.random().toString(36).substr(2, 9),
+        name: `new_upload_${Math.floor(Math.random() * 1000)}.jpg`,
+        type: 'image',
+        size: '1.2 MB',
+        lastModified: 'Just now',
+        path: currentPath.value
+    };
+    allFiles.value.unshift(mockFile);
+    alert('File uploaded successfully!');
+}
+
+const deleteFile = (id: string) => {
+    if(confirm('Are you sure you want to delete this file?')) {
+        allFiles.value = allFiles.value.filter(f => f.id !== id);
+    }
+}
 </script>

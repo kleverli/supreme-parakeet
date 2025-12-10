@@ -4,9 +4,7 @@
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
       <div class="relative w-full sm:w-96">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+          <MagnifyingGlassIcon class="h-5 w-5 text-gray-500" />
         </div>
         <input
           v-model="searchQuery"
@@ -20,9 +18,7 @@
         @click="showCreateModal = true"
         class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors"
       >
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
+        <PlusIcon class="-ml-1 mr-2 h-5 w-5" />
         {{ $t('buckets.createBucket') }}
       </button>
     </div>
@@ -49,7 +45,7 @@
               <td class="px-6 py-4 whitespace-nowrap">
                 <div class="flex items-center">
                   <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 text-brand-500 dark:text-brand-400 group-hover:bg-brand-50 dark:group-hover:bg-brand-900 group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
-                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+                     <CubeIcon class="h-6 w-6" />
                   </div>
                   <div class="ml-4">
                     <div class="text-sm font-medium text-gray-900 dark:text-white">{{ bucket.name }}</div>
@@ -76,8 +72,8 @@
                 {{ bucket.creationDate }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <button class="text-gray-400 hover:text-brand-600 dark:text-gray-500 dark:hover:text-brand-400 transition-colors p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" @click.stop>
-                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2m0 7a1 1 0 110-2 1 1 0 010 2m0 7a1 1 0 110-2 1 1 0 010 2" /></svg>
+                <button class="text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400 transition-colors p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" @click.stop="confirmDelete(bucket.id)">
+                  <TrashIcon class="h-5 w-5" />
                 </button>
               </td>
             </tr>
@@ -96,14 +92,14 @@
                 <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
                     <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <span class="sr-only">Previous</span>
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    <ChevronLeftIcon class="h-5 w-5" />
                     </a>
                     <a href="#" aria-current="page" class="z-10 bg-brand-50 dark:bg-brand-900 border-brand-500 text-brand-600 dark:text-brand-200 relative inline-flex items-center px-4 py-2 border text-sm font-medium">1</a>
                     <a href="#" class="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 relative inline-flex items-center px-4 py-2 border text-sm font-medium">2</a>
                     <a href="#" class="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 relative inline-flex items-center px-4 py-2 border text-sm font-medium">3</a>
                     <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <span class="sr-only">Next</span>
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    <ChevronRightIcon class="h-5 w-5" />
                     </a>
                 </nav>
                 </div>
@@ -123,20 +119,18 @@
           <div class="bg-white dark:bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
             <div class="sm:flex sm:items-start">
               <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-brand-100 dark:bg-brand-100/10 sm:mx-0 sm:h-10 sm:w-10">
-                <svg class="h-6 w-6 text-brand-600 dark:text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
+                <PlusIcon class="h-6 w-6 text-brand-600 dark:text-brand-400" />
               </div>
               <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                 <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" id="modal-title">{{ $t('buckets.modalTitle') }}</h3>
                 <div class="mt-4 space-y-4">
                   <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">{{ $t('buckets.bucketName') }}</label>
-                    <input type="text" class="mt-1 block w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-gray-900 dark:text-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm" placeholder="e.g. my-awesome-app-assets">
+                    <input v-model="newBucket.name" type="text" class="mt-1 block w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-gray-900 dark:text-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm" placeholder="e.g. my-awesome-app-assets">
                   </div>
                    <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">{{ $t('buckets.region') }}</label>
-                    <select class="mt-1 block w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-gray-900 dark:text-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm">
+                    <select v-model="newBucket.region" class="mt-1 block w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-gray-900 dark:text-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm">
                         <option>US East (N. Virginia)</option>
                         <option>US West (Oregon)</option>
                         <option>EU (Frankfurt)</option>
@@ -146,11 +140,11 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-2">{{ $t('buckets.accessControl') }}</label>
                     <div class="flex items-center space-x-4">
                         <label class="flex items-center">
-                            <input type="radio" name="access" class="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900" checked>
+                            <input v-model="newBucket.permission" value="Private" type="radio" name="access" class="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900">
                             <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ $t('buckets.private') }}</span>
                         </label>
                         <label class="flex items-center">
-                            <input type="radio" name="access" class="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900">
+                            <input v-model="newBucket.permission" value="Public" type="radio" name="access" class="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900">
                             <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ $t('buckets.public') }}</span>
                         </label>
                     </div>
@@ -160,7 +154,7 @@
             </div>
           </div>
           <div class="bg-gray-50 dark:bg-gray-800/50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200 dark:border-gray-700">
-            <button type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-600 text-base font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 sm:ml-3 sm:w-auto sm:text-sm" @click="showCreateModal = false">
+            <button type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-600 text-base font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 sm:ml-3 sm:w-auto sm:text-sm" @click="createBucket">
               {{ $t('common.create') }}
             </button>
             <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 shadow-sm px-4 py-2 bg-white dark:bg-transparent text-base font-medium text-gray-700 dark:text-gray-300 hover:text-gray-500 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" @click="showCreateModal = false">
@@ -177,11 +171,25 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { bucketsMock } from '@/mocks/data';
+import {
+  MagnifyingGlassIcon,
+  PlusIcon,
+  CubeIcon,
+  TrashIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon
+} from '@heroicons/vue/24/outline';
 
 const router = useRouter();
 const buckets = ref(bucketsMock);
 const searchQuery = ref('');
 const showCreateModal = ref(false);
+
+const newBucket = ref({
+    name: '',
+    region: 'US East (N. Virginia)',
+    permission: 'Private'
+});
 
 const filteredBuckets = computed(() => {
   if (!searchQuery.value) return buckets.value;
@@ -195,4 +203,26 @@ const navigateToBucket = (id: string) => {
     // Navigate to the file explorer for this bucket
     router.push({ name: 'BucketFiles', params: { bucketId: id } });
 };
+
+const createBucket = () => {
+    if(!newBucket.value.name) return; // Simple validation
+
+    buckets.value.unshift({
+        id: Math.random().toString(36).substr(2, 9), // Random ID
+        name: newBucket.value.name,
+        region: newBucket.value.region,
+        permission: newBucket.value.permission as 'Public' | 'Private',
+        storageUsed: '0 B',
+        fileCount: 0,
+        creationDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' })
+    });
+    showCreateModal.value = false;
+    newBucket.value.name = ''; // Reset
+};
+
+const confirmDelete = (id: string) => {
+    if(confirm('Are you sure you want to delete this bucket?')) {
+        buckets.value = buckets.value.filter(b => b.id !== id);
+    }
+}
 </script>
