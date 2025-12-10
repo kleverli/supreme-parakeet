@@ -63,7 +63,7 @@
     <div class="flex-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden flex flex-col transition-colors">
         <!-- List Header -->
         <div v-if="viewMode === 'list'" class="bg-gray-50 dark:bg-gray-900/50 px-6 py-3 border-b border-gray-200 dark:border-gray-700 grid grid-cols-12 gap-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-            <div class="col-span-6">{{ $t('files.name') }}</div>
+            <div class="col-span-5">{{ $t('files.name') }}</div>
             <div class="col-span-2">{{ $t('files.type') }}</div>
             <div class="col-span-2">{{ $t('files.size') }}</div>
             <div class="col-span-2 text-right">{{ $t('files.modified') }}</div>
@@ -79,7 +79,7 @@
                     class="grid grid-cols-12 gap-4 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/50 cursor-pointer group transition-colors items-center"
                     @click="handleFileClick(file)"
                 >
-                    <div class="col-span-6 flex items-center">
+                    <div class="col-span-5 flex items-center">
                         <span class="mr-3">
                             <FolderIcon v-if="file.type === 'folder'" class="w-6 h-6 text-brand-600 dark:text-brand-400" />
                             <PhotoIcon v-else-if="file.type === 'image'" class="w-6 h-6 text-purple-600 dark:text-purple-400" />
